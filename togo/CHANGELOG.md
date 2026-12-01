@@ -3,6 +3,25 @@
 All notable changes to the Togo plugin. The format follows Keep a Changelog, and the plugin uses
 semantic versioning.
 
+## 1.7.0
+
+- The skills name the Togo tools as they are now. `query_trend` and `query_funnel` replace
+  `get_trend` and `run_funnel`; `merge_names` replaces `merge_events` and `merge_properties`;
+  `verify_tracking` takes the event ids a test run's SDK calls returned, in place of
+  `verify_tracking_by_event_ids`. Togo must serve these tools before this version is installed.
+- `togo-analytics` uses the new questions Togo answers: several events as one series or funnel
+  step, the median or another statistic of a property, a trend or funnel limited to a cohort,
+  people who did something compared with people who did not (`query_cohorts`), the people behind
+  a number (`query_people`), and whether people come back (`query_retention`). `togo-report`
+  reaches for `query_cohorts` and `query_retention` too.
+- `togo-analytics` reads `list_releases` before recording a release, and records each release once,
+  with the date it reached users.
+- `togo-experiments` names a variant for what it does, never a generic name such as `control`,
+  `treatment` or `b`, marks which one is the baseline with `baselineVariant`, and estimates how long
+  an experiment needs before it starts (`estimate_experiment_size`).
+- The plugin's display name and author are `Togo AI`, the company's name. The plugin's id stays
+  `togo`, so an installed plugin and the install command are unchanged.
+
 ## 1.6.2
 
 - `togo-experiments` says an iOS or Android app, or a Solar2D game, chooses its first screen with

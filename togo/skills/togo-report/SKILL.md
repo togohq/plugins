@@ -8,9 +8,13 @@ description: Use when the user asks for a report from their Togo analytics — a
 1. **Establish the project and the period.** Pick the project as you would to answer a question:
    the write key in this codebase, or ask. Default the period to the last complete week in the
    project's reporting time zone, from `get_project`.
-2. **Gather.** `get_metric` for the platform metrics the project has mapped; `get_trend` for its
-   top events from `list_events`, this period against the previous one; `run_funnel` when the
-   user names steps or the registry has an obvious signup-to-activation pair.
+2. **Gather.** `get_metric` for the platform metrics the project has mapped; `query_trend` for its
+   top events from `list_events`, this period against the previous one; `query_funnel` when the
+   user names steps or the registry has an obvious signup-to-activation pair; `query_cohorts` when
+   the user asks how one group's behaviour differs from the rest's (people who did something
+   against people who did not), reported with its intervals and its observational line;
+   `query_retention` when the user asks whether people come back after an event, with any
+   `incomplete` cohort reported as not known yet, never as zero.
 3. **Write it as Markdown:** a three-line summary, then a table per section, and under every number
    the project, the date range, `analyticsDataThrough` and its answer link when the tool returned
    one (`answer.url`) — a number with no `answer` on its result has no link, and you never make one

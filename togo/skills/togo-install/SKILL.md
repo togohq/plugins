@@ -64,7 +64,7 @@ when you have one. Never ask for a name you can choose.
 
 5. **Prove it.** Run each flow with the test key, call the SDK's `flush()` from the run (never add
    it to the app's code to make a check pass), then check exactly what that run sent. If `track()`, `identify()` and `setPersonProperties()` returned event ids,
-   pass them to `verify_tracking_by_event_ids`. Otherwise call `verify_tracking` with
+   pass them to `verify_tracking` as `eventIds`. Otherwise call `verify_tracking` with
    `filter.deviceId` (the SDK's `getDeviceId()` on the device you ran) and `expectedEventNames`
    (and `expectIdentify`, `expectProfileProperties`). Each event comes back with its diagnostics.
    You are done only when `errorCount`, `warningCount` and `missingCount` are all 0 — otherwise
@@ -80,7 +80,7 @@ when you have one. Never ask for a name you can choose.
    the section if it is already there. It is how the next feature's author knows to write event
    definitions first.
 7. **After the person deploys,** tell them to watch their first live events arrive in the
-   dashboard — Events → Live View, then Production. `verify_tracking` checks test-key events only.
+   dashboard — Tracking → Live View, then Production. `verify_tracking` checks test-key events only.
    Once production traffic has been curated — a few hours after the deploy — call
    `list_tracking_issues`: what real users' devices sent wrong in the last 7 days, the same
    diagnostics with the same `agentFix`, plus how often, from which platform and app version. It is

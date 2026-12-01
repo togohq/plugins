@@ -15,9 +15,17 @@ cookie: Togo decides, deterministically, and that is what makes the result reada
    sign-in, `user_id` when a `userId` is expected at the call, `device_id` when the device itself
    is the subject. Never "user id if we have one, otherwise anonymous": one person would then be
    two subjects.
+   Before the person commits to it, say how long it would take: `estimate_experiment_size` with
+   the entry (the event where the code will call `getExperiment()`), the goal and the smallest
+   lift worth detecting reads the baseline and traffic from the project's own data, and
+   `create_experiment` with `minimumLift` and `entry` includes the same estimate. When it comes
+   back `tooLong`, tell the person and offer its levers before going ahead.
+   **Name each variant for what it does** — `three_step_checkout` and `one_click_checkout` — never
+   `control`, `treatment`, `baseline`, `current`, `a` or `b`. A key is permanent, but the baseline is not: a
+   winner becomes the next test's baseline. Which variant is the baseline is `baselineVariant`.
 2. **Write the branch** with the SDK's `getExperiment()`, using the snippet from the tool's answer.
    Every branch keeps a default path, because `variant` is `null` when a client gets no answer:
-   `if (result.variant === 'b') renderNew(); else renderCurrent();`
+   `if (result.variant === 'one_click_checkout') renderOneClick(); else renderCurrent();`
 3. **Call it where the code branches**, never in a layout or a component mounted on every page.
    The first call records the person as exposed, so calling it early counts people who never saw
    the change. An iOS or Android app, or a Solar2D game, choosing its **first screen** reads
@@ -41,7 +49,7 @@ cookie: Togo decides, deterministically, and that is what makes the result reada
    sample-ratio check, and the primary metric's conversion per variant with an interval. A
    sample-ratio mismatch means the comparison cannot be trusted yet; say so before any number.
    Repeat its caveat beside any interval, and never call a winner from one look: the person
-   decides. For any other event by variant, `get_trend` with breakdown `experiments.<name>`.
+   decides. For any other event by variant, `query_trend` with breakdown `experiments.<name>`.
 8. **Finish it** with `finish_experiment`, naming the winner; the baseline is the way to abandon.
    Finishing is irreversible and answers every later call with the winner, so code keeps working
    until someone removes the branch.

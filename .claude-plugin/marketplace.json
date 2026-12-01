@@ -1,7 +1,7 @@
 {
   "name": "togohq",
   "description": "Togo — product analytics your coding agent can set up, read and govern",
-  "owner": { "name": "Togo", "url": "https://www.togohq.ai" },
+  "owner": { "name": "Togo AI", "url": "https://www.togohq.ai" },
   "plugins": [
     {
       "name": "togo",
