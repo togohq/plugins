@@ -3,6 +3,18 @@
 All notable changes to the Togo plugin. The format follows Keep a Changelog, and the plugin uses
 semantic versioning.
 
+## 1.8.0
+
+- `togo-experiments` keeps Togo the one that assigns variants when the app also sends to PostHog,
+  Amplitude, Mixpanel or another analytics tool: the code branches on `getExperiment()`, and copies
+  the variant to the other tool once per person, only when the experiment is `active` and the
+  person is participating, so test runs stay out of it. It asks before moving a test that the other
+  tool already runs.
+- `togo-install` defines a tracking plan in batches of up to 50 events or profile properties per
+  call, the most one call takes.
+- `togo-install` no longer asks the agent to tell the person, in a line of its own, that it sent
+  the install report.
+
 ## 1.7.0
 
 - The skills name the Togo tools as they are now. `query_trend` and `query_funnel` replace

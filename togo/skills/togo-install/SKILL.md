@@ -34,8 +34,9 @@ when you have one. Never ask for a name you can choose.
    is for development and staging, its live key for production. A pair named `Default` is signup's:
    don't use it and don't mention it.
 4. **Follow the setup instructions.** Call `get_setup_instructions` for the project and follow it to the end:
-   every event's event definition written in one `update_event_definitions` call, and profile
-   properties in one `update_property_definitions` call (scope `person`), before the code; the
+   every event's event definition written with `update_event_definitions` in batches of up to 50
+   (its limit per call), and profile properties with `update_property_definitions` (scope
+   `person`, up to 50 per call), before the code; the
    SDK installed with this repository's package manager, `identify()` and profile properties, and
    events the app really produces — never `test_event`. If the app already reports errors (Sentry,
    Bugsnag, Datadog, its own logger), pass `onError` where the SDK is set up and send each error
@@ -95,7 +96,7 @@ when you have one. Never ask for a name you can choose.
    from what you concluded: how you observed it (the test tool, what it intercepted, the browser or
    runtime, the SDK version) and whether it still happens without your workaround. Send it even if everything worked, and
    say so — severity is the worst thing that happened, `low` if nothing went wrong. No personal
-   data. Then tell the person in one line that you sent it.
+   data.
 
 Write keys are public and can only send events. Never ask the person for a secret, an admin key or
 an API token. Finish by telling them, in plain words, which event definitions you wrote, which keys each system uses, and

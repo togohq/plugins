@@ -26,6 +26,18 @@ cookie: Togo decides, deterministically, and that is what makes the result reada
 2. **Write the branch** with the SDK's `getExperiment()`, using the snippet from the tool's answer.
    Every branch keeps a default path, because `variant` is `null` when a client gets no answer:
    `if (result.variant === 'one_click_checkout') renderOneClick(); else renderCurrent();`
+   **If the code also sends events to another analytics tool** — PostHog, Amplitude, Mixpanel or
+   any other — Togo still decides: branch on `getExperiment()`, never on that tool's feature flag,
+   or two tools split the same people two different ways. Then tell that tool the result, only
+   when `result.status` is `'active'` and `result.participating` is true (a draft under the test
+   key is participating too, and test runs must not reach the other tool): a person property holding the variant and an "experiment
+   entered" event with the experiment and variant, once per person — `participating` stays true
+   on every call — in that tool's own convention
+   (https://www.togohq.ai/docs/guides/experiments.md). Never for a non-participant or a `null`
+   variant, or they join its baseline group and its numbers disagree with Togo's. The result to
+   report is still `get_experiment_results`. If that tool already runs this test, ask before
+   moving it: letting it finish there is the recommendation, and moving it is a new experiment
+   that reassigns everyone.
 3. **Call it where the code branches**, never in a layout or a component mounted on every page.
    The first call records the person as exposed, so calling it early counts people who never saw
    the change. An iOS or Android app, or a Solar2D game, choosing its **first screen** reads
