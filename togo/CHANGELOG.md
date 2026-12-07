@@ -3,6 +3,16 @@
 All notable changes to the Togo plugin. The format follows Keep a Changelog, and the plugin uses
 semantic versioning.
 
+## 1.8.1
+
+- `togo-install` tells the person again, in one line of its final message, that it sent the Togo
+  team an install report and what it said.
+- The README says what the plugin sends and where: feedback about the Togo tools and the install
+  report, both to the Togo MCP server, and nothing to any other analytics tool.
+- `togo-experiments` says that copying a variant to another analytics tool is code in the app,
+  sent by the app's own SDK, and never something the agent or the plugin sends.
+- The icon moves to `.claude-plugin/icon.png`, where Anthropic's plugin directory reads it.
+
 ## 1.8.0
 
 - `togo-experiments` keeps Togo the one that assigns variants when the app also sends to PostHog,

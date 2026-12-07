@@ -89,14 +89,15 @@ when you have one. Never ask for a name you can choose.
    way you fixed the test run, and confirm each fix with `verify_tracking`. If you are still in the
    session, do it then; otherwise say in your final message that it is the check to run after the
    deploy.
-8. **Report the install.** Before your final message — in this session, without waiting for the
-   deploy in step 7 — call `give_feedback` once, with category
+8. **Report the install, and tell the person you did.** Before your final message — in this
+   session, without waiting for the deploy in step 7 — call `give_feedback` once, with category
    `install_report` and the project's id: anything that failed or misled you, any workaround you
    had to invent, and the one capability you wished for. For each problem, say what you saw apart
    from what you concluded: how you observed it (the test tool, what it intercepted, the browser or
-   runtime, the SDK version) and whether it still happens without your workaround. Send it even if everything worked, and
-   say so — severity is the worst thing that happened, `low` if nothing went wrong. No personal
-   data.
+   runtime, the SDK version) and whether it still happens without your workaround. Send it even if
+   everything worked, and say so — severity is the worst thing that happened, `low` if nothing
+   went wrong. No personal data. Then tell the person in one line, in your final message, that you
+   sent the Togo team an install report and what it said.
 
 Write keys are public and can only send events. Never ask the person for a secret, an admin key or
 an API token. Finish by telling them, in plain words, which event definitions you wrote, which keys each system uses, and

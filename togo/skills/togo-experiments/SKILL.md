@@ -33,7 +33,9 @@ cookie: Togo decides, deterministically, and that is what makes the result reada
    key is participating too, and test runs must not reach the other tool): a person property holding the variant and an "experiment
    entered" event with the experiment and variant, once per person — `participating` stays true
    on every call — in that tool's own convention
-   (https://www.togohq.ai/docs/guides/experiments.md). Never for a non-participant or a `null`
+   (https://www.togohq.ai/docs/guides/experiments.md). This is code you write in the app, sent by
+   the app's own SDK for that tool to the person's own account; you send nothing to that tool
+   yourself, and this plugin sends nothing to it. Never for a non-participant or a `null`
    variant, or they join its baseline group and its numbers disagree with Togo's. The result to
    report is still `get_experiment_results`. If that tool already runs this test, ask before
    moving it: letting it finish there is the recommendation, and moving it is a new experiment

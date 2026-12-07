@@ -1,7 +1,7 @@
 {
   "name": "togo",
   "displayName": "Togo AI",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Set Togo analytics up in your app and ask it questions from your coding agent: one project per product, a key per system, events proved before they ship, and trends, funnels and reports from the data.",
   "author": { "name": "Togo AI", "url": "https://www.togohq.ai" },
   "homepage": "https://www.togohq.ai",
@@ -9,5 +9,5 @@
   "license": "Apache-2.0",
   "keywords": ["analytics", "product-analytics", "mcp", "events", "funnels"],
   "privacyPolicyUrl": "https://www.togohq.ai/privacy",
-  "icon": "./assets/icon.png"
+  "icon": "./.claude-plugin/icon.png"
 }
