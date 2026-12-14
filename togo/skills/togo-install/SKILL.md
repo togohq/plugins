@@ -73,8 +73,14 @@ when you have one. Never ask for a name you can choose.
    dropped before sending never reaches `verify_tracking`: the console names it with its code, as
    `onError` does. A browser test that intercepts requests (Playwright `page.route` or
    `context.route`, for any URL) holds the batch sent as a page is left, so events before a
-   navigation go missing: call `page.unrouteAll()` before that click. If you cannot run
-   the app, ask the person to click through the flows once.
+   navigation go missing: call `page.unrouteAll()` before that click. In an iOS app, build for a
+   simulator and drive it with `xcrun simctl` (`install`, `launch`, `openurl`); in an Android app,
+   `./gradlew installDebug` and drive an emulator with `adb`. Use a debug build, which carries the
+   test key, then send the app to the background so its batch uploads before you check. If you
+   cannot run the app, ask the person to click through the flows once — for a phone app, run
+   **from Xcode or Android Studio** (never an App Store or TestFlight build, which carries the live
+   key), tap through, then send the app to the background — and call `verify_tracking` with
+   `filter: {}` and `expectedEventNames`.
 6. **Leave the note.** The setup instructions end with a short "Togo analytics" section; fill it
    in and write it to this repository's agent-instructions file — `AGENTS.md`, or the one file
    your client reads when that is the only one; create `AGENTS.md` when there is none — updating

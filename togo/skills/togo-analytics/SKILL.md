@@ -1,6 +1,6 @@
 ---
 name: togo-analytics
-description: Use when the user asks a product-analytics question about an app that sends events to Togo — how many, how often, which events, funnels, conversion, retention (do people come back), who a user is, who is behind a number — or asks to define, describe or merge events or person properties in Togo (an event definition: what an event means and when it fires).
+description: 'Use when the user asks a product-analytics question about an app that sends events to Togo — how many, how often, which events, funnels, conversion, retention (do people come back), who a user is, who is behind a number — or asks to define, describe or merge events or person properties in Togo (an event definition: what an event means and when it fires).'
 ---
 
 # Answering with Togo
@@ -52,13 +52,20 @@ The `togo` MCP server reaches every Togo project the signed-in account can acces
    And check what shipped: `list_releases` gives what was released near the date — the new app
    versions Togo recorded by itself, and what agents and members recorded. When you ship a change
    users will see, record it once with `record_release`, dated the day it reached users.
-8. **Read refusals.** A refusal carries a code and often a narrower question to ask instead; ask
+8. **Say what each answer is for.** `query_trend`, `query_funnel`, `query_cohorts`,
+   `query_retention` and `get_metric` require `question` — the user's question in their own
+   words, which titles the answer's page — and `context` — why you asked it this way: why this
+   range (a campaign, a release), these events, filters, breakdown or cohort, and what effect they
+   isolate. Write `context` for someone who was not in this conversation, and never put the result
+   in it — the page states the numbers itself and keeps them current. When nothing was chosen for a
+   reason, say so plainly: "No special reason: the last 30 days, no filters."
+9. **Read refusals.** A refusal carries a code and often a narrower question to ask instead; ask
    that rather than retrying the same call. `project_not_reachable` lists the projects the account
    can see.
-9. **Writes are real.** `update_event_definitions`, `merge_names`, `update_person` and
-   `update_property_definitions` change the project for everyone, and a merge cannot be undone:
-   confirm with the user before `merge_names`.
-10. **Describe for the next analyst.** When you define or describe an event with
+10. **Writes are real.** `update_event_definitions`, `merge_names`, `update_person` and
+    `update_property_definitions` change the project for everyone, and a merge cannot be undone:
+    confirm with the user before `merge_names`.
+11. **Describe for the next analyst.** When you define or describe an event with
     `update_event_definitions`, say what happened, where in the product, which event comes before
     and after it, how often one user sends it, and whether more is good or bad; for a property, what
     the value means and its unit, what each fixed value means, whether it identifies someone, and
@@ -66,7 +73,7 @@ The `togo` MCP server reaches every Togo project the signed-in account can acces
     list it by name alone on another event. Mark it `required` only when every send carries it, and
     add a `note` only where it means something particular on that one event. Read an event's
     definition with `get_event` before changing it.
-11. **Suggest merges, never make them unasked.** A name marked `looksLike` in `list_events`,
+12. **Suggest merges, never make them unasked.** A name marked `looksLike` in `list_events`,
     `get_event` or `list_properties` is probably the same event or property spelled
     differently — "Plan Type" from the web and "plan_type" from the server. So is a typo the
     registry cannot see, such as "playn_type" beside "plan_type". Put the merge to the user with

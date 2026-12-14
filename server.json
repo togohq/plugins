@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.togohq/togo",
+  "title": "Togo AI",
+  "description": "Product analytics your coding agent can set up, read and govern.",
+  "version": "1.9.0",
+  "websiteUrl": "https://www.togohq.ai",
+  "repository": { "url": "https://github.com/togohq/plugins", "source": "github" },
+  "remotes": [{ "type": "streamable-http", "url": "https://mcp.togohq.ai/mcp" }]
+}

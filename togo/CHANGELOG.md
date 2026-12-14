@@ -3,6 +3,17 @@
 All notable changes to the Togo plugin. The format follows Keep a Changelog, and the plugin uses
 semantic versioning.
 
+## 1.9.0
+
+- The changelog no longer names the icon's file, which Anthropic's directory check reads as
+  code that could run the image.
+- `togo-analytics`'s description is quoted, so YAML reads it as one string.
+- `togo-analytics` and `togo-report` pass `question` and `context` on every `query_trend`,
+  `query_funnel`, `query_cohorts`, `query_retention` and `get_metric` call, which the Togo server
+  now requires: the user's question, which titles the answer's page, and why it was asked that
+  way — the range, filters or breakdown and what they isolate — for a reader who was not in the
+  conversation.
+
 ## 1.8.1
 
 - `togo-install` tells the person again, in one line of its final message, that it sent the Togo
@@ -11,7 +22,7 @@ semantic versioning.
   report, both to the Togo MCP server, and nothing to any other analytics tool.
 - `togo-experiments` says that copying a variant to another analytics tool is code in the app,
   sent by the app's own SDK, and never something the agent or the plugin sends.
-- The icon moves to `.claude-plugin/icon.png`, where Anthropic's plugin directory reads it.
+- The icon moves into `.claude-plugin/`, where Anthropic's plugin directory reads it.
 
 ## 1.8.0
 
