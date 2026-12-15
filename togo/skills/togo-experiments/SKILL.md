@@ -32,8 +32,7 @@ cookie: Togo decides, deterministically, and that is what makes the result reada
    when `result.status` is `'active'` and `result.participating` is true (a draft under the test
    key is participating too, and test runs must not reach the other tool): a person property holding the variant and an "experiment
    entered" event with the experiment and variant, once per person — `participating` stays true
-   on every call — in that tool's own convention
-   (https://www.togohq.ai/docs/guides/experiments.md). This is code you write in the app, sent by
+   on every call — in that tool's own convention, as Togo's experiments guide describes. This is code you write in the app, sent by
    the app's own SDK for that tool to the person's own account; you send nothing to that tool
    yourself, and this plugin sends nothing to it. Never for a non-participant or a `null`
    variant, or they join its baseline group and its numbers disagree with Togo's. The result to
@@ -48,8 +47,8 @@ cookie: Togo decides, deterministically, and that is what makes the result reada
    `experiments` option so the answer is fetched before the launch that needs it.
 4. **Test each variant** under the test key. Force one with `set_experiment_test_variant`, run the
    flow, and call the SDK's `flush()`. Then `verify_tracking` with `filter.deviceId` and
-   `expectExperiments` shows the assignment each request received; `$experiment_entered` is the
-   SDK's own event, so do not define it or send it. Clear the forced variant when you finish.
+   `expectExperiments` shows the assignment each request received. The SDK sends its own
+   experiment-entered event, so do not define that event or send it. Clear the forced variant when you finish.
    A test key skips the SDK's cache and records one entry per experiment and variant, so a test
    run shows more requests and entries than production will. That is expected.
 5. **Start it, as the last step of this same task.** Starting is safe before the code ships:

@@ -38,7 +38,7 @@ The `togo` MCP server reaches every Togo project the signed-in account can acces
    people who dropped at a funnel step: pass the same arguments you gave `query_funnel` as `funnel`,
    with `step` (from 1) and `outcome: dropped` — or `reached`. A trend value's people take the
    `query_trend` arguments and `breakdownValue`; a cohort takes its conditions and dates. It returns
-   the total and a page, newest first, with user ids, `$email` and `$name` where the app set them;
+   the total and a page, newest first, with user ids, emails and names where the app set them;
    an anonymous visitor has no profile. Show the user the list — never email, export or change
    these people on your own.
 7. **When a number looks wrong, check the tracking before the product.** A chart that is

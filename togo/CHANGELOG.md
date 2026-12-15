@@ -3,6 +3,16 @@
 All notable changes to the Togo plugin. The format follows Keep a Changelog, and the plugin uses
 semantic versioning.
 
+## 1.10.0
+
+- `togo-install` leaves how to run a browser test, a phone simulator or an emulator, and where the
+  agent's note goes, to the setup instructions, which carry every step, and no longer names those
+  tools or that file itself.
+- `togo-install` says write keys are the only keys Togo needs, and asks the person for no other.
+- `togo-analytics` and `togo-experiments` name the reserved email, name and experiment-entered
+  values in words, and `togo-experiments` points to Togo's experiments guide by name.
+- The changelog's own history says the same things in words.
+
 ## 1.9.0
 
 - The changelog no longer names the icon's file, which Anthropic's directory check reads as
@@ -53,7 +63,7 @@ semantic versioning.
   `treatment` or `b`, marks which one is the baseline with `baselineVariant`, and estimates how long
   an experiment needs before it starts (`estimate_experiment_size`).
 - The plugin's display name and author are `Togo AI`, the company's name. The plugin's id stays
-  `togo`, so an installed plugin and the install command are unchanged.
+  `togo`, so an installed plugin keeps working and is found by the same name.
 
 ## 1.6.2
 
@@ -92,9 +102,8 @@ semantic versioning.
   to the person with its evidence, then merged with `merge_events` or the new `merge_properties`
   only on a yes.
 - `togo-install` proves tracking by calling `flush()` from the test run, never by adding it to the
-  app's code, and says that a browser test intercepting requests (Playwright `page.route` or
-  `context.route`) holds the batch sent as a page is left — call `page.unrouteAll()` before that
-  click.
+  app's code, and says that a browser test intercepting requests holds the batch sent as a page is
+  left, so the interception is removed before that click.
 - `togo-install` asks feedback to separate what was seen from what was concluded: the test tool and
   what it intercepted, the browser or runtime, the SDK version, and whether the problem remains
   without the workaround.

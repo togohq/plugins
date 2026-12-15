@@ -37,7 +37,7 @@ when you have one. Never ask for a name you can choose.
    every event's event definition written with `update_event_definitions` in batches of up to 50
    (its limit per call), and profile properties with `update_property_definitions` (scope
    `person`, up to 50 per call), before the code; the
-   SDK installed with this repository's package manager, `identify()` and profile properties, and
+   SDK added to this system the way the instructions say, `identify()` and profile properties, and
    events the app really produces — never `test_event`. If the app already reports errors (Sentry,
    Bugsnag, Datadog, its own logger), pass `onError` where the SDK is set up and send each error
    there — `init()` in browser and Node.js code, `TogoClientOptions.OnError` in .NET, and
@@ -71,20 +71,14 @@ when you have one. Never ask for a name you can choose.
    You are done only when `errorCount`, `warningCount` and `missingCount` are all 0 — otherwise
    apply each diagnostic's `agentFix`, run the flow again and check the new run. An event the SDK
    dropped before sending never reaches `verify_tracking`: the console names it with its code, as
-   `onError` does. A browser test that intercepts requests (Playwright `page.route` or
-   `context.route`, for any URL) holds the batch sent as a page is left, so events before a
-   navigation go missing: call `page.unrouteAll()` before that click. In an iOS app, build for a
-   simulator and drive it with `xcrun simctl` (`install`, `launch`, `openurl`); in an Android app,
-   `./gradlew installDebug` and drive an emulator with `adb`. Use a debug build, which carries the
-   test key, then send the app to the background so its batch uploads before you check. If you
-   cannot run the app, ask the person to click through the flows once — for a phone app, run
-   **from Xcode or Android Studio** (never an App Store or TestFlight build, which carries the live
-   key), tap through, then send the app to the background — and call `verify_tracking` with
-   `filter: {}` and `expectedEventNames`.
+   `onError` does. How to run a browser test, a phone simulator or an emulator so that the run's
+   events upload is in the setup instructions, platform by platform; follow them. If you cannot
+   run the app, ask the person to click through the flows once in a development build, which
+   carries the test key, never a store build, which carries the live key — and call
+   `verify_tracking` with `filter: {}` and `expectedEventNames`.
 6. **Leave the note.** The setup instructions end with a short "Togo analytics" section; fill it
-   in and write it to this repository's agent-instructions file — `AGENTS.md`, or the one file
-   your client reads when that is the only one; create `AGENTS.md` when there is none — updating
-   the section if it is already there. It is how the next feature's author knows to write event
+   in and write it where the setup instructions say, updating the section if it is already
+   there. It is how the next feature's author knows to write event
    definitions first.
 7. **After the person deploys,** tell them to watch their first live events arrive in the
    dashboard — Tracking → Live View, then Production. `verify_tracking` checks test-key events only.
@@ -105,7 +99,7 @@ when you have one. Never ask for a name you can choose.
    went wrong. No personal data. Then tell the person in one line, in your final message, that you
    sent the Togo team an install report and what it said.
 
-Write keys are public and can only send events. Never ask the person for a secret, an admin key or
-an API token. Finish by telling them, in plain words, which event definitions you wrote, which keys each system uses, and
+Write keys are public and can only send events, and they are the only keys Togo needs: never ask
+the person for any other key. Finish by telling them, in plain words, which event definitions you wrote, which keys each system uses, and
 anything you created or renamed, and which file got the note. The setup instructions are for you; never call them "the
 playbook" to the person.
