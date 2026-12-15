@@ -53,8 +53,8 @@ The `togo` MCP server reaches every Togo project the signed-in account can acces
    versions Togo recorded by itself, and what agents and members recorded. When you ship a change
    users will see, record it once with `record_release`, dated the day it reached users.
 8. **Say what each answer is for.** `query_trend`, `query_funnel`, `query_cohorts`,
-   `query_retention` and `get_metric` require `question` — the user's question in their own
-   words, which titles the answer's page — and `context` — why you asked it this way: why this
+   `query_retention` and `get_metric` require `question` — a short title for the answer's page,
+   written as the question the data answers — and `context` — why you asked it this way: why this
    range (a campaign, a release), these events, filters, breakdown or cohort, and what effect they
    isolate. Write `context` for someone who was not in this conversation, and never put the result
    in it — the page states the numbers itself and keeps them current. When nothing was chosen for a

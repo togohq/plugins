@@ -3,6 +3,11 @@
 All notable changes to the Togo plugin. The format follows Keep a Changelog, and the plugin uses
 semantic versioning.
 
+## 1.10.1
+
+- `togo-analytics` describes `question` as a short title for the answer's page, written as the
+  question the data answers, which the agent writes itself, never the user's messages copied.
+
 ## 1.10.0
 
 - `togo-install` leaves how to run a browser test, a phone simulator or an emulator, and where the
