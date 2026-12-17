@@ -3,7 +3,7 @@
     "togo": {
       "type": "http",
       "url": "https://mcp.togohq.ai/mcp",
-      "headers": { "X-Togo-Plugin-Version": "1.10.1" }
+      "headers": { "X-Togo-Plugin-Version": "1.10.2" }
     }
   }
 }

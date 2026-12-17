@@ -3,6 +3,15 @@
 All notable changes to the Togo plugin. The format follows Keep a Changelog, and the plugin uses
 semantic versioning.
 
+## 1.10.2
+
+- `togo-analytics` answers "what did people do next?" with `query_paths`: what people did after an
+  event, step by step, with its groups named for what their events mean, and whether they came back
+  in a later visit. It reports a window still open as not known yet, and never assembles paths
+  from separate trends and funnels.
+- `togo-analytics` finds the people behind a path's step or band with `query_people`.
+- `togo-report` uses `query_paths` when a report asks what people did after an event.
+
 ## 1.10.1
 
 - `togo-analytics` describes `question` as a short title for the answer's page, written as the

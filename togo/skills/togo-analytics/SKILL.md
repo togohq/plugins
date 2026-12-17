@@ -1,6 +1,6 @@
 ---
 name: togo-analytics
-description: 'Use when the user asks a product-analytics question about an app that sends events to Togo — how many, how often, which events, funnels, conversion, retention (do people come back), who a user is, who is behind a number — or asks to define, describe or merge events or person properties in Togo (an event definition: what an event means and when it fires).'
+description: 'Use when the user asks a product-analytics question about an app that sends events to Togo — how many, how often, which events, funnels, conversion, retention (do people come back), what people did next, who a user is, who is behind a number — or asks to define, describe or merge events or person properties in Togo (an event definition: what an event means and when it fires).'
 ---
 
 # Answering with Togo
@@ -31,13 +31,20 @@ The `togo` MCP server reaches every Togo project the signed-in account can acces
    not passed by `analyticsDataThrough` is `incomplete`: say it is not known yet, never 0% and never a
    drop. `get_metric`'s day-1, day-7, day-30 and weekly retention are the project's mapped
    metrics; use `query_retention` for any other events, a segment or another day.
+   **What did people do next: `query_paths`.** "After people skipped setup, what did they do?" is
+   one call: `start`, 1–5 `steps`, and optionally `laterVisit: {withinDays: 7}` for whether they came
+   back. Name a `group` for what its events mean ("Back to setup") so the chart reads in the user's
+   words, and add anything that is not an action to `excludeEvents`, or it fills the steps. Report
+   Left as "left without another event in that visit", a window still open as not known yet, and
+   sessionless people as not drawn. Never assemble paths from per-person trends and funnels.
 5. **Respect freshness.** Analytics data ends at `analyticsDataThrough`, curated every few hours.
    For "today" or "the last hour", say the data does not cover it yet rather than reporting zero.
    `verify_tracking` checks what a test run sent with the test key, and never answers a question about how many users or events there were.
 6. **From a number to its people, `query_people`.** "Who signed up and never activated?" is the
    people who dropped at a funnel step: pass the same arguments you gave `query_funnel` as `funnel`,
    with `step` (from 1) and `outcome: dropped` — or `reached`. A trend value's people take the
-   `query_trend` arguments and `breakdownValue`; a cohort takes its conditions and dates. It returns
+   `query_trend` arguments and `breakdownValue`; a cohort takes its conditions and dates; a path's
+   node or band takes the `query_paths` arguments as `paths`, a `node` and, for one band, `next`. It returns
    the total and a page, newest first, with user ids, emails and names where the app set them;
    an anonymous visitor has no profile. Show the user the list — never email, export or change
    these people on your own.
@@ -53,7 +60,7 @@ The `togo` MCP server reaches every Togo project the signed-in account can acces
    versions Togo recorded by itself, and what agents and members recorded. When you ship a change
    users will see, record it once with `record_release`, dated the day it reached users.
 8. **Say what each answer is for.** `query_trend`, `query_funnel`, `query_cohorts`,
-   `query_retention` and `get_metric` require `question` — a short title for the answer's page,
+   `query_retention`, `query_paths` and `get_metric` require `question` — a short title for the answer's page,
    written as the question the data answers — and `context` — why you asked it this way: why this
    range (a campaign, a release), these events, filters, breakdown or cohort, and what effect they
    isolate. Write `context` for someone who was not in this conversation, and never put the result
