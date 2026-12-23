@@ -3,6 +3,11 @@
 All notable changes to the Togo plugin. The format follows Keep a Changelog, and the plugin uses
 semantic versioning.
 
+## 1.10.3
+
+- `togo-report` treats a `lake_read_failed` refusal like `range_too_long` and `query_too_large`:
+  the report shows the gap and the earlier range the refusal offers, never a silent omission.
+
 ## 1.10.2
 
 - `togo-analytics` answers "what did people do next?" with `query_paths`: what people did after an

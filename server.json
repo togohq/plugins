@@ -3,7 +3,7 @@
   "name": "ai.togohq/togo",
   "title": "Togo AI",
   "description": "Product analytics your coding agent can set up, read and govern.",
-  "version": "1.10.2",
+  "version": "1.10.3",
   "websiteUrl": "https://www.togohq.ai",
   "repository": { "url": "https://github.com/togohq/plugins", "source": "github" },
   "remotes": [{ "type": "streamable-http", "url": "https://mcp.togohq.ai/mcp" }]
